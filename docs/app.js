@@ -1,4 +1,4 @@
-import {ensureStudent,addStrip,localSave,saveProgress,offerImport} from './shared/passport.js?v=plant-polish-v2';
+import {ensureStudent,addStrip,localSave,saveProgress,offerImport} from './shared/passport.js?v=grade-six-1';
 await ensureStudent();
 import {createControls} from './controls.js?v=controls-v1';
 import {frameSeconds} from './movement.js?v=controls-v1';
