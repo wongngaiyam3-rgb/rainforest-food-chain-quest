@@ -20,7 +20,7 @@ Deno.serve(async req=>{
  const body=JSON.parse(raw),action=body.action;
  const reply=(v:any)=>new Response(JSON.stringify(v),{headers});
  if(action==='enter'){
- if(!['4A','4B','4C'].includes(body.class_name)||!Number.isInteger(body.student_no)||body.student_no<1||body.student_no>25)fail('請選擇正確班別及學號');
+ if(!['4A','4B','4C','6A','6B','6C'].includes(body.class_name)||!Number.isInteger(body.student_no)||body.student_no<1||body.student_no>25)fail('請選擇正確班別及學號');
  const e=must(await db.from('fcq_enrollments').select('*').eq('school','primary4').eq('year','2026-27').eq('class_name',body.class_name).eq('student_no',body.student_no).single());
  return reply({token:await issue(e.id),student:e,...await records(e.id)});
  }
