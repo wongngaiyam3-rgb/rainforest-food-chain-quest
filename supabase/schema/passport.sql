@@ -1,5 +1,5 @@
-create table if not exists public.fcq_enrollments(id uuid primary key default gen_random_uuid(),school text not null default 'primary4',year text not null default '2026-27',class_name text not null check(class_name in ('4A','4B','4C')),student_no integer not null check(student_no between 1 and 25),unique(school,year,class_name,student_no));
-insert into public.fcq_enrollments(class_name,student_no) select c,n from unnest(array['4A','4B','4C']) c cross join generate_series(1,25) n on conflict do nothing;
+create table if not exists public.fcq_enrollments(id uuid primary key default gen_random_uuid(),school text not null default 'primary4',year text not null default '2026-27',class_name text not null check(class_name in ('4A','4B','4C','6A','6B','6C')),student_no integer not null check(student_no between 1 and 25),unique(school,year,class_name,student_no));
+insert into public.fcq_enrollments(class_name,student_no) select c,n from unnest(array['4A','4B','4C','6A','6B','6C']) c cross join generate_series(1,25) n on conflict do nothing;
 create table if not exists public.fcq_settings(key text primary key,value jsonb not null);
 create table if not exists public.fcq_sessions(token_hash text primary key,enrollment_id uuid references public.fcq_enrollments(id),teacher boolean not null default false,expires_at timestamptz not null,created_at timestamptz not null default now());
 create index if not exists fcq_sessions_expiry on public.fcq_sessions(expires_at);
